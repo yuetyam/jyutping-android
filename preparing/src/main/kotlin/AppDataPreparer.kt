@@ -7,6 +7,7 @@ object AppDataPreparer {
                 prepareCollocationTable(connection)
                 prepareDictionaryTable(connection)
                 prepareDefinitionTable(connection)
+                prepareDictionary1877Table(connection)
                 prepareYingWaaTable(connection)
                 prepareChoHokTable(connection)
                 prepareFanWanTable(connection)
@@ -40,6 +41,18 @@ object AppDataPreparer {
                 batchInsert(connection, "INSERT INTO definition_table (code, definition) VALUES (?, ?);", entries) { statement, entry ->
                         statement.setInt(1, entry.first)
                         statement.setString(2, entry.second)
+                }
+        }
+
+        private fun prepareDictionary1877Table(connection: Connection) {
+                connection.execute("CREATE TABLE dict1877_table (code INTEGER NOT NULL, word TEXT NOT NULL, romanization TEXT NOT NULL, pronunciation TEXT NOT NULL, interpretation TEXT NOT NULL);")
+                val entries = tabSeparatedLines("dictionary1877.txt", 4)
+                batchInsert(connection, "INSERT INTO dict1877_table (code, word, romanization, pronunciation, interpretation) VALUES (?, ?, ?, ?, ?);", entries) { statement, parts ->
+                        statement.setInt(1, parts[0].codePointAt(0))
+                        statement.setString(2, parts[0])
+                        statement.setString(3, parts[1])
+                        statement.setString(4, parts[2])
+                        statement.setString(5, parts[3])
                 }
         }
 
@@ -123,6 +136,8 @@ object AppDataPreparer {
                 val commands = listOf(
                         "CREATE INDEX ix_collocation_unified ON collocation_table (word, romanization);",
                         "CREATE INDEX ix_dictionary_unified ON dictionary_table (word, romanization);",
+                        "CREATE INDEX ix_dict1877_code ON dict1877_table (code);",
+                        "CREATE INDEX ix_dict1877_romanization ON dict1877_table (romanization);",
                         "CREATE INDEX ix_yingwaa_code ON yingwaa_table (code);",
                         "CREATE INDEX ix_yingwaa_romanization ON yingwaa_table (romanization);",
                         "CREATE INDEX ix_chohok_code ON chohok_table (code);",

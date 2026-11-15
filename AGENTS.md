@@ -88,7 +88,7 @@ cd preparing
 app/src/main/assets/appdb.sqlite3
 ```
 
-`KeyboardDataPreparer` builds the IME tables, character-variant tables, and indexes. `AppDataPreparer` adds dictionary and linguistic-reference data. The current generated database contains 25 application tables and 35 explicit indexes, excluding SQLite's internal objects.
+`KeyboardDataPreparer` builds the IME tables, character-variant tables, and indexes. `AppDataPreparer` adds dictionary and linguistic-reference data. The current generated database contains 26 application tables and 37 explicit indexes, excluding SQLite's internal objects.
 
 When changing database data or schema:
 
@@ -134,6 +134,7 @@ Launcher-app reference tables:
 - `collocation_table`
 - `dictionary_table`
 - `definition_table`
+- `dict1877_table`
 - `yingwaa_table`
 - `chohok_table`
 - `fanwan_table`

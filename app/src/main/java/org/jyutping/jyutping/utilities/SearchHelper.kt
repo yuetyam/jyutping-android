@@ -5,6 +5,7 @@ import org.jyutping.jyutping.extensions.characterCount
 import org.jyutping.jyutping.extensions.convertedS2T
 import org.jyutping.jyutping.extensions.isIdeographicCodePoint
 import org.jyutping.jyutping.presets.PresetString
+import org.jyutping.jyutping.search.CantoDict1877
 import org.jyutping.jyutping.search.CantoneseLexicon
 import org.jyutping.jyutping.search.ChoHokYuetYamCitYiu
 import org.jyutping.jyutping.search.FanWanCuetYiu
@@ -156,6 +157,49 @@ object SearchHelper {
                         }
                 }
                 return items
+        }
+
+        fun searchCantoDict1877(text: String): List<CantoDict1877> {
+                if (text.isEmpty()) return emptyList()
+                val matched = cantoDict1877Match(text)
+                if (matched.isNotEmpty()) return matched
+                val traditionalText = text.convertedS2T()
+                if (traditionalText == text) return emptyList()
+                return cantoDict1877Match(traditionalText)
+        }
+        private fun cantoDict1877Match(text: String): List<CantoDict1877> {
+                val entries: MutableList<CantoDict1877> = mutableListOf()
+                val code = text.codePointAt(0)
+                val command = "SELECT word, romanization, pronunciation, interpretation FROM dict1877_table WHERE code = $code;"
+                Elephant.sharedDatabase.rawQuery(command, null).use { cursor ->
+                        while (cursor.moveToNext()) {
+                                val word = cursor.getString(0)
+                                val romanization = cursor.getString(1)
+                                val pronunciation = cursor.getString(2)
+                                val interpretation = cursor.getString(3)
+                                val homophones = fetchDict1877Homophones(romanization).filter { it != word }
+                                val instance = CantoDict1877(
+                                        word = word,
+                                        romanization = romanization,
+                                        pronunciation = pronunciation,
+                                        interpretation = if (interpretation == PresetString.UPPER_LETTER_X) null else interpretation,
+                                        homophones = homophones
+                                )
+                                entries.add(instance)
+                        }
+                }
+                return entries.distinct()
+        }
+        private fun fetchDict1877Homophones(romanization: String): List<String> {
+                val homophones: MutableList<String> = mutableListOf()
+                val command = "SELECT word FROM dict1877_table WHERE romanization = ? LIMIT 11;"
+                Elephant.sharedDatabase.rawQuery(command, arrayOf(romanization)).use { cursor ->
+                        while (cursor.moveToNext()) {
+                                val word = cursor.getString(0)
+                                homophones.add(word)
+                        }
+                }
+                return homophones
         }
 
         fun searchYingWaaFanWan(text: String): List<YingWaaFanWan> {

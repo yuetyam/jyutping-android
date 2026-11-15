@@ -61,6 +61,8 @@ import org.jyutping.jyutping.extensions.negative
 import org.jyutping.jyutping.presets.AppleColor
 import org.jyutping.jyutping.presets.PresetColor
 import org.jyutping.jyutping.presets.PresetString
+import org.jyutping.jyutping.search.CantoDict1877
+import org.jyutping.jyutping.search.CantoDict1877View
 import org.jyutping.jyutping.search.CantoneseLexicon
 import org.jyutping.jyutping.search.CantoneseLexiconView
 import org.jyutping.jyutping.search.ChoHokView
@@ -73,6 +75,7 @@ import org.jyutping.jyutping.search.YingWaaFanWan
 import org.jyutping.jyutping.search.YingWaaView
 import org.jyutping.jyutping.utilities.SearchHelper
 
+private typealias Dict1877Lexicon = List<CantoDict1877>
 private typealias YingWaaLexicon = List<YingWaaFanWan>
 private typealias ChoHokLexicon = List<ChoHokYuetYamCitYiu>
 private typealias FanWanLexicon = List<FanWanCuetYiu>
@@ -82,6 +85,7 @@ private typealias GwongWanLexicon = List<GwongWanCharacter>
 fun HomeScreen(navController: NavHostController) {
         val textState = remember { mutableStateOf(PresetString.EMPTY) }
         val lexicons = remember { mutableStateOf<List<CantoneseLexicon>>(listOf()) }
+        val dict1877Lexicons = remember { mutableStateOf<List<Dict1877Lexicon>>(listOf()) }
         val yingWaaLexicons = remember { mutableStateOf<List<YingWaaLexicon>>(listOf()) }
         val choHokLexicons = remember { mutableStateOf<List<ChoHokLexicon>>(listOf()) }
         val fanWanLexicons = remember { mutableStateOf<List<FanWanLexicon>>(listOf()) }
@@ -132,12 +136,14 @@ fun HomeScreen(navController: NavHostController) {
                                         }
                                         val codePoints = text.codePoints().toArray().filter { it.isIdeographicCodePoint }.distinct()
                                         if (codePoints.isEmpty() || codePoints.size > 9) {
+                                                dict1877Lexicons.value = emptyList()
                                                 yingWaaLexicons.value = emptyList()
                                                 choHokLexicons.value = emptyList()
                                                 fanWanLexicons.value = emptyList()
                                                 gwongWanLexicons.value = emptyList()
                                         } else {
                                                 val characters = codePoints.map { Character.toString(it) }
+                                                dict1877Lexicons.value = characters.map { SearchHelper.searchCantoDict1877(it) }.filter { it.isNotEmpty() }
                                                 yingWaaLexicons.value = characters.map { SearchHelper.searchYingWaaFanWan(it) }.map { YingWaaFanWan.process(it) }.filter { it.isNotEmpty() }
                                                 choHokLexicons.value = characters.map { SearchHelper.searchChoHokYuetYamCitYiu(it) }.filter { it.isNotEmpty() }
                                                 fanWanLexicons.value = characters.map { SearchHelper.searchFanWanCuetYiu(it) }.filter { it.isNotEmpty() }
@@ -148,6 +154,11 @@ fun HomeScreen(navController: NavHostController) {
                         items(lexicons.value) { lexicon ->
                                 AnimatedContent(targetState = lexicon) {
                                         CantoneseLexiconView(it)
+                                }
+                        }
+                        items(dict1877Lexicons.value) { lexicon ->
+                                AnimatedContent(targetState = lexicon) {
+                                        CantoDict1877View(it)
                                 }
                         }
                         items(yingWaaLexicons.value) { lexicon ->
