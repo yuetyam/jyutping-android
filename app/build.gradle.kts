@@ -13,7 +13,11 @@ val hasCustomDebugStore = debugStoreFile.map { file(it).exists() }
 
 android {
         namespace = "org.jyutping.jyutping"
-        compileSdk = 37
+        compileSdk {
+                version = release(37) {
+                        minorApiLevel = 2
+                }
+        }
         defaultConfig {
                 applicationId = "org.jyutping.jyutping"
                 minSdk = 33

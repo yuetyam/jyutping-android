@@ -85,7 +85,7 @@ private fun ConfusionElementView(element: ConfusionElement) {
                 Column(
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                        element.traditional.map {
+                        element.traditional.forEach {
                                 Row(
                                         horizontalArrangement = Arrangement.spacedBy(14.dp),
                                         verticalAlignment = Alignment.CenterVertically

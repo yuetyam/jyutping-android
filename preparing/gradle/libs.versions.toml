@@ -1,7 +1,7 @@
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 slf4j = "2.0.20"
-sqlite-jdbc = "3.54.1.0"
+sqlite-jdbc = "3.55.0.0"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
