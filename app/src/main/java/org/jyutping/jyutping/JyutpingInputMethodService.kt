@@ -130,7 +130,7 @@ class JyutpingInputMethodService: LifecycleInputMethodService(),
                 val manufacturer = Build.MANUFACTURER.lowercase()
                 val brand = Build.BRAND.lowercase()
                 val shouldDisableBlur: Boolean = blurBlackList.contains(manufacturer) || blurBlackList.contains(brand)
-                canBlurWindow = if (shouldDisableBlur) false else (getSystemService(WindowManager::class.java)?.isCrossWindowBlurEnabled ?: false)
+                canBlurWindow = shouldDisableBlur.negative && (getSystemService(WindowManager::class.java)?.isCrossWindowBlurEnabled ?: false)
                 PresetColor.attach(canBlur = canBlurWindow)
                 if (canBlurWindow) {
                         window?.window?.let { win ->
@@ -1322,26 +1322,29 @@ class JyutpingInputMethodService: LifecycleInputMethodService(),
                 sendDownUpKeyEvents(KeyEvent.KEYCODE_ENTER)
         }
         fun space() {
-                if (isBuffering.value) {
+                if (inputMethodMode.value.isABC) {
+                        input(PresetString.SPACE)
+                } else if (isBuffering.value) {
                         if (candidates.value.isNotEmpty()) {
                                 candidates.value.firstOrNull()?.let { selectCandidate(it) }
                         } else {
                                 val text = joinedBufferTexts()
-                                currentInputConnection.commitText(text, 1)
+                                input(text)
                                 clearBuffer()
                         }
                 } else {
-                        currentInputConnection.commitText(PresetString.SPACE, 1)
+                        val text: String = if (keyboardCase.value.isUppercased) PresetString.FULL_WIDTH_SPACE else PresetString.SPACE
+                        input(text)
                 }
         }
         fun dismissKeyboard() {
                 requestHideSelf(0)
         }
 
-        // New: Physical keyboard support - central handler
+        // Physical keyboard support - central handler
         override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
                 // If we handled the event, consume it; otherwise let super handle (so system/app shortcuts work)
-                return if (handlePhysicalKeyEvent(event)) true else super.onKeyDown(keyCode, event)
+                return handlePhysicalKeyEvent(event) || super.onKeyDown(keyCode, event)
         }
 
         override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
