@@ -22,8 +22,8 @@ android {
                 applicationId = "org.jyutping.jyutping"
                 minSdk = 33
                 targetSdk = 37
-                versionCode = 74
-                versionName = "0.68.0"
+                versionCode = 75
+                versionName = "0.69.0"
                 testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
                 vectorDrawables.useSupportLibrary = true
         }

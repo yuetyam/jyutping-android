@@ -3808,9 +3808,7 @@
 5	110000	1F6F0	衛星	wai6 sing1
 5	110000	1F680	火箭	fo2 zin3
 5	110000	1F680	導彈	dou6 daan2
-5	110000	1F680	導彈	dou6 daan6
 5	110000	1F680	飛彈	fei1 daan2
-5	110000	1F680	飛彈	fei1 daan6
 5	110000	1F680	起飛	hei2 fei1
 5	110000	1F680	飛起	fei1 hei2
 5	110000	1F680	發射	faat3 se6
@@ -3936,15 +3934,23 @@
 5	110000	26FA.FE0F	野營	je5 jing4
 5	110000	1F6D6	茅屋	maau4 uk1
 5	110000	1F6D6	茅棚	maau4 paang4
-5	110000	1F3E0	住宅	zyu6 zaak6
+5	110000	1F3E0	房屋	fong4 uk1
+5	110000	1F3E0	屋頭	uk1 tau4
+5	110000	1F3E0	屋	uk1
 5	110000	1F3E0	住宅	zyu6 zaak2
 5	110000	1F3E0	住宅樓	zyu6 zaak2 lau4
-5	110000	1F3E0	住宅屋	zyu6 zaak2 zuk1
-5	110000	1F3E0	屋	uk1
 5	110000	1F3E0	屋企	uk1 kei2
+5	110000	1F3E0	住所	zyu6 so2
+5	110000	1F3E0	房舍	fong4 se3
+5	110000	1F3E0	樓房	lau4 fong4
+5	110000	1F3E0	家園	gaa1 jyun4
+5	110000	1F3E0	家	gaa1
+5	110000	1F3E0	房	fong2
 5	110000	1F3E1	別墅	bit6 seoi5
+5	110000	1F3E1	庭院	ting4 jyun2
+5	110000	1F3E1	家園	gaa1 jyun4
 5	110000	1F3D8	住宅區	zyu6 zaak2 keoi1
-5	110000	1F3D8	住宅區	zyu6 zaak6 keoi1
+5	110000	1F3D8	居住區	geoi1 zyu6 keoi1
 5	110000	1F3DA	廢棄房屋	fai3 hei3 fong4 uk1
 5	110000	1F3D7	塔吊	taap3 diu3
 5	110000	1F3D7	建築施工	gin3 zuk1 si1 gung1
@@ -3963,44 +3969,33 @@
 5	110000	1F3EC	百貨公司	baak3 fo3 gung1 si1
 5	110000	1F3EC	百貨大樓	baak3 fo3 daai6 lau4
 5	110000	1F3EC	百貨商店	baak3 fo3 soeng1 dim3
-5	110000	1F3E3	日本郵局	jat6 bun2 jau4 guk6
 5	110000	1F3E3	日本郵局	jat6 bun2 jau4 guk2
-5	110000	1F3E3	日式郵局	jat6 sik1 jau4 guk6
 5	110000	1F3E3	日式郵局	jat6 sik1 jau4 guk2
-5	110000	1F3E4	郵局	jau4 guk6
 5	110000	1F3E4	郵局	jau4 guk2
-5	110000	1F3E4	歐洲郵局	au1 zau1 jau4 guk6
 5	110000	1F3E4	歐洲郵局	au1 zau1 jau4 guk2
-5	110000	1F3E4	歐式郵局	au1 sik1 jau4 guk6
 5	110000	1F3E4	歐式郵局	au1 sik1 jau4 guk2
 5	110000	1F3E5	醫院	ji1 jyun2
 5	110000	1F3E6	銀行	ngan4 hong4
 5	110000	1F3E8	旅館	leoi5 gun2
 5	110000	1F3E8	賓館	ban1 gun2
-5	110000	1F3E8	客棧	haak3 zaan6
 5	110000	1F3E8	客棧	haak3 zaan2
 5	110000	1F3E8	飯店	faan6 dim3
 5	110000	1F3E8	酒店	zau2 dim3
 5	110000	1F3EA	便利店	bin6 lei6 dim3
+5	110000	1F3EA	士多	si6 do1
 5	110000	1F3EB	學校	hok6 haau6
 5	110000	1F3E9	愛情旅館	oi3 cing4 leoi5 gun2
 5	110000	1F3E9	戀愛旅館	lyun2 oi3 leoi5 gun2
 5	110000	1F3E9	情侶旅館	cing4 leoi5 leoi5 gun2
-5	110000	1F492	婚禮教堂	fan1 lai5 gaau3 tong4
 5	110000	1F492	婚禮教堂	fan1 lai5 gaau3 tong2
 5	110000	1F492	結婚典禮	git3 fan1 din2 lai5
 5	110000	1F3DB	古典建築	gu2 din2 gin3 zuk1
 5	110000	1F3DB	神廟	san4 miu2
-5	110000	1F3DB	神廟	san4 miu6
-5	110000	26EA.FE0F	基督教堂	gei1 duk1 gaau3 tong4
 5	110000	26EA.FE0F	基督教堂	gei1 duk1 gaau3 tong2
 5	110000	1F54C	清真寺	cing1 zan1 zi2
-5	110000	1F54C	清真寺	cing1 zan1 zi6
-5	110000	1F54C	伊斯蘭教堂	ji1 si1 laan4 gaau3 tong4
 5	110000	1F54C	伊斯蘭教堂	ji1 si1 laan4 gaau3 tong2
-5	110000	1F54D	猶太教堂	jau4 taai3 gaau3 tong4
 5	110000	1F54D	猶太教堂	jau4 taai3 gaau3 tong2
-5	110000	1F6D5	印度廟	jan3 dou6 miu6
+5	110000	1F6D5	印度廟	jan3 dou6 miu2
 5	110000	1F54B	克爾白	hak1 ji5 baak6
 5	110000	26E9	神社	san4 se5
 5	110000	26E9	日本神社	jat6 bun2 san4 se5
@@ -4016,7 +4011,6 @@
 5	110000	1F391	中秋	zung1 cau1
 5	110000	1F391	八月十五	baat3 jyut6 sap6 ng5
 5	110000	1F3DE	國家公園	gwok3 gaa1 gung1 jyun2
-5	110000	1F3DE	國家公園	gwok3 gaa1 gung1 jyun4
 5	110000	1F305	日出	jat6 ceot1
 5	110000	1F305	朝陽	ziu1 joeng4
 5	110000	1F304	日出	jat6 ceot1
